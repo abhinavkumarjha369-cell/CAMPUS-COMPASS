@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Compass | Team Ace</title>
+
+  <style>
+    :root {
+      --navy: #14283f;
+      --teal: #087f8c;
+      --bg: #f3f6fa;  
+      --text: #203047;
+      --muted: #66758a;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 22px 7%;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .brand span {
+      color: #63d5d0;
+    }
+
+    header p {
+      margin-bottom: 0;
+      color: #d4e0ec;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 20px 60px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #14283f, #087f8c);
+      color: white;
+      padding: 35px;
+      border-radius: 18px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      margin: 0 0 12px;
+    }
+
+    .hero p {
+      line-height: 1.6;
+      max-width: 650px;
+    }
+
+    .tabs, .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-weight: 700;
+    }
+
+    .tab {
+      background: white;
+      color: var(--navy);
+      border: 1px solid #d9e1eb;
+    }
+
+    .tab.active {
+      background: var(--teal);
+      color: white;
+    }
+
+    .search {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #d4deea;
+      border-radius: 10px;
+      background: white;
+      outline-color: var(--teal);
+    }
+
+    .filters button {
+      background: white;
+      color: var(--text);
+      border: 1px solid #d9e1eb;
+    }
+
+    .filters button.active {
+      background: #d9f1ef;
+      border-color: var(--teal);
+      color: #075d66;
+    }
+
+    .section-heading {
+      margin-top: 30px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 17px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e0e7ef;
+      border-radius: 13px;
+      padding: 20px;
+      box-shadow: 0 4px 14px #14283f0b;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .icon {
+      font-size: 28px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e2f4f2;
+      color: #086b72;
+      padding: 6px 9px;
+      border-radius: 20px;
+    }
+
+    .details {
+      background: var(--navy);
+      color: white;
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .empty {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: var(--navy);
+      color: #d4e0ec;
+    }
+
+    /* In-page details modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(10, 24, 40, 0.65);
+    }
+
+    .modal[hidden] {
+      display: none;
+    }
+
+    .modal-content {
+      position: relative;
+      width: min(100%, 520px);
+      padding: 30px;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 20px 60px #0003;
+    }
+
+    .modal-content h2 {
+      margin-top: 16px;
+    }
+
+    .modal-content p {
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .close-button {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #edf2f7;
+      color: var(--navy);
+      font-size: 24px;
+      padding: 4px 12px;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 20px; }
+      .hero { padding: 24px; }
+      main { padding: 22px 15px 40px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">Campus <span>Compass</span></div>
+    <p>Explore your campus. Discover your opportunities.</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Your campus, made easier.</h1>
+      <p>
+        Find college facilities, discover activities, and keep
+        important campus information in one convenient place.
+      </p>
+      <span class="tag">IDT Project · Team Ace</span>
+    </section> 
+
+    <nav class="tabs" aria-label="Campus sections">
+      <button class="tab active" data-view="resources">
+        Campus Resources
+      </button> 
+      <button class="tab" data-view="events">
+        Campus Activities
+      </button>
+    </nav>
+
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="Search classrooms, labs, events..."
+      aria-label="Search campus information"
+    >
+
+    <section class="section-heading">
+      <h2 id="heading">Explore Campus Resources</h2>
+      <p id="subtitle">
+        Find facilities and services around your college.
+      </p>
+    </section> 
+
+    <div class="filters" id="filters"></div>
+    
+<section class="card" id="addResourceSection" style="margin: 25px 0;">
+  <h2>Add a Campus Resource</h2>
+  <p>Help students discover useful campus facilities and services.</p>
+
+  <form id="addResourceForm">
+    <label for="resourceName">Resource Name</label>
+    <input
+      class="search"
+      id="resourceName"
+      name="name"
+      type="text"
+      placeholder="e.g. Sports Complex"
+      required
+      maxlength="100"
+    >
+
+    <label for="resourceCategory">Category</label>
+    <select
+      class="search"
+      id="resourceCategory"
+      name="category"
+      required
+    >
+      <option value="">Choose a category</option>
+      <option value="Academic">Academic</option>
+      <option value="Study">Study</option>
+      <option value="Facilities">Facilities</option>
+      <option value="Services">Services</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="resourceDescription">Description</label>
+    <textarea
+      class="search"
+      id="resourceDescription"
+      name="description"
+      placeholder="Describe this resource"
+      required
+      maxlength="500"
+      rows="3"
+    ></textarea>
+
+    <label for="resourceLocation">Location</label>
+    <input
+      class="search"
+      id="resourceLocation"
+      name="location"
+      type="text"
+      placeholder="e.g. Near the main building"
+      required
+      maxlength="150"
+    >
+
+    <button class="details" type="submit" style="padding: 14px; margin-top: 15px;">
+      Add Resource
+    </button>
+
+    <p id="resourceFormMessage" role="status"></p>
+  </form>
+</section>
+
+    <section class="grid" id="results" aria-live="polite"></section>
+
+    <!-- Details modal -->
+    <div id="detailsModal" class="modal" hidden>
+      <div
+        class="modal-content"
+        role="dialog" 
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button
+          id="closeModal"
+          class="close-button"
+          aria-label="Close details"
+        >&times;</button>
+
+        <div id="modalIcon" class="icon"></div>
+        <span id="modalCategory" class="tag"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <p id="modalLocation"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Campus Compass · Proposed IDT Prototype · Team Ace
+  </footer>
+
+  <script>
+    // Resources are loaded from Flask + SQLite.
+    let resources = [];
+    let resourcesLoaded = false; 
+    let resourcesError = "";
+
+    // Activities remain sample data for now.
+    // Activities are loaded from Flask + SQLite.
+    let events = [];
+    let eventsLoaded = false;
+    let eventsError = "";
+    // Connect JavaScript to the page elements.
+    const filters = document.getElementById("filters");
+    const results = document.getElementById("results");
+    const searchInput = document.getElementById("search");
+    const detailsModal = document.getElementById("detailsModal");
+    const heading = document.getElementById("heading");
+    const subtitle = document.getElementById("subtitle");
+
+    // Track the selected section and category.
+    let currentView = "resources";
+    let currentCategory = "All";
+    // Icons are kept in the frontend because SQLite doesn't store them yet.
+    function getIcon(item) {
+      if (item.icon) return item.icon;
+      const iconsByName = {
+        "Central Library": "📚",
+        "Computer Laboratory": "💻",
+        "Administrative Office": "🏢",
+        "College Cafeteria": "☕",
+        "Auditorium": "🎤"
+      };
+      return iconsByName[item.name] || "📍";
+    }
+
+    async function loadResources() {
+      try {
+        const response = await fetch("/api/resources"); 
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+        const data = await response.json();
+        resources = data.map(item => ({ ...item, icon: getIcon(item) }));
+        resourcesLoaded = true;
+        resourcesError = "";
+      } catch (error) {
+        console.error("Failed to load campus resources:", error);
+        resources = [];
+        resourcesLoaded = false;
+        resourcesError =
+          "Campus resources could not be loaded. Check that the Flask server is running and try again.";
+      }
+      renderFilters();
+      renderResults();
+    }
+    async function loadEvents() {
+      try {
+        const response = await fetch("/api/events");
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+        const data = await response.json();
+        const iconsByCategory = {
+          "Workshop": "👨‍💻",
+          "Competition": "🚀",
+          "Seminar": "🎓",
+          "Cultural": "🎭"
+        };
+
+        events = data.map(item => ({
+          ...item,
+          icon: iconsByCategory[item.category] || "📅"
+        }));
+
+        eventsLoaded = true;
+        eventsError = "";
+      } catch (error) {
+      console.error("Failed to load campus activities:", error);
+      events = [];
+      eventsLoaded = false;
+      eventsError =
+        "Campus activities could not be loaded. Check the Flask server and try again.";
+    }
+
+    renderFilters();
+    renderResults();
+    }
+    
+    function openDetails(item) {
+      document.getElementById("modalIcon").textContent = getIcon(item); 
+      document.getElementById("modalCategory").textContent = item.category;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalDescription").textContent = item.description;
+      document.getElementById("modalLocation").textContent = "📍 " + item.location;
+      detailsModal.hidden = false;
+      document.getElementById("closeModal").focus();
+    }
+
+    function closeDetails() {
+      detailsModal.hidden = true;
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeDetails);
+    detailsModal.addEventListener("click", event => {
+      if (event.target === detailsModal) closeDetails();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !detailsModal.hidden) closeDetails();
+    });
+
+    function getData() {
+      return currentView === "resources" ? resources : events;
+    }
+
+    function renderFilters() {
+      const categories = ["All", ...new Set(getData().map(item => item.category))];
+      if (!categories.includes(currentCategory)) currentCategory = "All";
+      filters.innerHTML = "";
+
+      categories.forEach(category => {
+        const button = document.createElement("button");
+        button.textContent = category;
+        button.type = "button";
+        if (category === currentCategory) button.classList.add("active");
+        button.addEventListener("click", () => {
+          currentCategory = category;
+          renderFilters();
+          renderResults();
+        });
+        filters.appendChild(button);
+      });
+    }
+
+    function renderResults() {  
+      const query = searchInput.value.trim().toLowerCase();
+      results.innerHTML = "";
+
+      if (
+        (currentView === "resources" && !resourcesLoaded) ||
+        (currentView === "events" && !eventsLoaded)
+      ) {
+        const message = document.createElement("p");
+        message.className = "empty";
+
+      message.textContent = currentView === "resources"
+        ? resourcesError || "Loading campus resources..."
+        : eventsError || "Loading campus activities...";
+
+      results.appendChild(message);
+      return;
+      }
+
+      const filtered = getData().filter(item => {
+        const searchableText = [
+          item.name, item.category, item.description, item.location
+        ].join(" ").toLowerCase();
+        const matchesSearch = searchableText.includes(query);
+        const matchesCategory =
+          currentCategory === "All" || item.category === currentCategory;
+        return matchesSearch && matchesCategory;
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "No matching results. Try another search or category.";
+        results.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const icon = document.createElement("div");
+        icon.className = "icon";
+        icon.textContent = getIcon(item);
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = item.category;
+
+        const title = document.createElement("h3");
+        title.textContent = item.name;
+
+        const description = document.createElement("p");
+        description.textContent = item.description;
+
+        const location = document.createElement("p");
+        location.textContent = "📍 " + item.location;
+
+        const button = document.createElement("button");
+        button.className = "details";
+        button.type = "button";
+        button.textContent = "View Details";
+        button.addEventListener("click", () => openDetails(item));
+
+        card.append(icon, tag, title, description, location, button);
+        results.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".tab").forEach(button => {
+      button.addEventListener("click", () => {
+        currentView = button.dataset.view;
+          document.getElementById("addResourceSection").hidden =
+          currentView !== "resources";
+        currentCategory = "All";
+        document.querySelectorAll(".tab").forEach(tab => {
+          tab.classList.toggle("active", tab === button);
+        });
+        heading.textContent = currentView === "resources"
+          ? "Explore Campus Resources" : "Discover Campus Activities";
+        subtitle.textContent = currentView === "resources"
+          ? "Find facilities and services around your college."
+          : "Browse sample events, workshops and competitions.";
+        renderFilters();
+        renderResults();
+      });
+    });
+
+    searchInput.addEventListener("input", renderResults);
+    const addResourceForm = document.getElementById("addResourceForm");
+    const resourceFormMessage = document.getElementById("resourceFormMessage");
+
+    addResourceForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+    const formData = new FormData(addResourceForm);
+    const resource = Object.fromEntries(formData.entries());
+
+    resourceFormMessage.textContent = "Saving resource...";
+
+      try {
+      const response = await fetch("/api/resources", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(resource)
+    });
+
+   const responseText = await response.text();
+
+let data;
+
+try {
+  data = JSON.parse(responseText);
+} catch {
+  console.error("Server returned HTML instead of JSON:", responseText);
+  throw new Error(
+    `Server returned an unexpected response (HTTP ${response.status}). Check the Flask terminal.`
+  );
+}
+
+if (!response.ok) {
+  throw new Error(data.error || "Could not save the resource.");
+}
+
+    resourceFormMessage.textContent = "Submitted! It will appear after admin approval.";
+
+    addResourceForm.reset();
+
+    await loadResources();
+
+    currentView = "resources";
+    currentCategory = "All";
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.view === "resources");
+    });
+
+    heading.textContent = "Explore Campus Resources";
+    subtitle.textContent = "Find facilities and services around your college.";
+
+    document.getElementById("addResourceSection").hidden = false;
+    
+    renderFilters();
+    renderResults();
+  } catch (error) {
+    console.error("Failed to save resource:", error);
+    resourceFormMessage.textContent = error.message;
+  }
+});
+    document.getElementById("addResourceSection").hidden = false;
+    renderFilters();
+    renderResults();
+
+    loadResources();
+    loadEvents();
+  </script>
+</body> 
+</html>

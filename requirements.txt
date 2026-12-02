@@ -1,0 +1,9 @@
+Flask
+VS CODE
+Extensions:
+a.Code Runner
+b. Python
+c.Live server (by Ritwick Dey)
+d. Pylance
+e. Python Debugger
+f. Other useful extensions as per your requirement
